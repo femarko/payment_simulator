@@ -10,7 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
-from config import get_settings
+from config import (
+    get_settings,
+    DatabaseType,
+)
 
 
 
@@ -79,16 +82,24 @@ TEMPLATES = [
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": get_settings().db_name,
-        "USER": get_settings().db_user,
-        "PASSWORD": get_settings().db_password,
-        "HOST": get_settings().db_host,
-        "PORT": get_settings().db_port,
+if get_settings().database_type == DatabaseType.POSTGRESQL:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": get_settings().db_name,
+            "USER": get_settings().db_user,
+            "PASSWORD": get_settings().db_password,
+            "HOST": get_settings().db_host,
+            "PORT": get_settings().db_port,
+        }
     }
-}
+elif get_settings().database_type == DatabaseType.SQLITE:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 SECURE_PROXY_SSL_HEADER = get_settings().secure_proxy_ssl_header
 

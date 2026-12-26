@@ -25,6 +25,11 @@ class Mode(StrEnum):
     PROD = "prod"
 
 
+class DatabaseType(StrEnum):
+    POSTGRESQL = "postgresql"
+    SQLITE = "sqlite"
+
+
 def get_env_file(mode: Mode) -> Path:
     match mode:
         case Mode.LOC_RENDER_DB:
@@ -49,6 +54,7 @@ def parse_secure_proxy_ssl_header(value: str) -> tuple[str, ...]:
 
 
 class Settings(BaseSettings):
+    database_type: DatabaseType = DatabaseType.SQLITE
     debug: bool
     secret_key: str
     session_cookie_secure: Optional[bool] = None
